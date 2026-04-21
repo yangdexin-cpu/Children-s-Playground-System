@@ -1,0 +1,163 @@
+0 verbose cli D:\node.exe D:\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:D:\node_modules\npm\npmrc
+4 silly config load:file:D:\AAA-workPlace\p1\frontend\.npmrc
+5 silly config load:file:C:\Users\20122\.npmrc
+6 silly config load:file:C:\Users\%USERNAME%\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install vue-router@4
+8 verbose argv "install" "vue-router@4"
+9 verbose logfile logs-max:10 dir:D:\AAA-workPlace\p1\frontend\.npm-cache\_logs\2026-04-21T01_32_40_359Z-
+10 verbose logfile D:\AAA-workPlace\p1\frontend\.npm-cache\_logs\2026-04-21T01_32_40_359Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+14 silly idealTree buildDeps
+15 silly fetch manifest vue-router@4
+16 silly packumentCache full:https://registry.npmjs.org/vue-router cache-miss
+17 http fetch GET 200 https://registry.npmjs.org/vue-router 1381ms (cache miss)
+18 silly packumentCache full:https://registry.npmjs.org/vue-router set size:undefined disposed:false
+19 silly fetch manifest vue@^3.5.13
+20 silly packumentCache full:https://registry.npmjs.org/vue cache-miss
+21 http fetch GET 200 https://registry.npmjs.org/vue 259ms (cache revalidated)
+22 silly packumentCache full:https://registry.npmjs.org/vue set size:2022218 disposed:false
+23 silly fetch manifest typescript@*
+24 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/typescript 308ms (cache revalidated)
+26 silly packumentCache full:https://registry.npmjs.org/typescript set size:15409943 disposed:false
+27 silly placeDep ROOT vue-router@4.6.4 OK for: kids-park-frontend@0.0.1 want: 4
+28 silly fetch manifest @vue/devtools-api@^6.6.4
+29 silly packumentCache full:https://registry.npmjs.org/@vue%2fdevtools-api cache-miss
+30 http fetch GET 200 https://registry.npmjs.org/@vue%2fdevtools-api 333ms (cache miss)
+31 silly packumentCache full:https://registry.npmjs.org/@vue%2fdevtools-api set size:undefined disposed:false
+32 silly placeDep ROOT @vue/devtools-api@6.6.4 OK for: vue-router@4.6.4 want: ^6.6.4
+33 silly reify moves {}
+34 silly audit bulk request {
+34 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+34 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+34 silly audit   '@babel/parser': [ '7.29.2' ],
+34 silly audit   '@babel/types': [ '7.29.0' ],
+34 silly audit   '@esbuild/aix-ppc64': [ '0.21.5' ],
+34 silly audit   '@esbuild/android-arm': [ '0.21.5' ],
+34 silly audit   '@esbuild/android-arm64': [ '0.21.5' ],
+34 silly audit   '@esbuild/android-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/darwin-arm64': [ '0.21.5' ],
+34 silly audit   '@esbuild/darwin-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/freebsd-arm64': [ '0.21.5' ],
+34 silly audit   '@esbuild/freebsd-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-arm': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-arm64': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-ia32': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-loong64': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-mips64el': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-ppc64': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-riscv64': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-s390x': [ '0.21.5' ],
+34 silly audit   '@esbuild/linux-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/netbsd-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/openbsd-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/sunos-x64': [ '0.21.5' ],
+34 silly audit   '@esbuild/win32-arm64': [ '0.21.5' ],
+34 silly audit   '@esbuild/win32-ia32': [ '0.21.5' ],
+34 silly audit   '@esbuild/win32-x64': [ '0.21.5' ],
+34 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+34 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-android-arm64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-darwin-arm64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-darwin-x64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-freebsd-x64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-openbsd-x64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.60.2' ],
+34 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.60.2' ],
+34 silly audit   '@types/estree': [ '1.0.8' ],
+34 silly audit   '@vitejs/plugin-vue': [ '5.2.4' ],
+34 silly audit   '@vue/compiler-core': [ '3.5.32' ],
+34 silly audit   '@vue/compiler-dom': [ '3.5.32' ],
+34 silly audit   '@vue/compiler-sfc': [ '3.5.32' ],
+34 silly audit   '@vue/compiler-ssr': [ '3.5.32' ],
+34 silly audit   '@vue/reactivity': [ '3.5.32' ],
+34 silly audit   '@vue/runtime-core': [ '3.5.32' ],
+34 silly audit   '@vue/runtime-dom': [ '3.5.32' ],
+34 silly audit   '@vue/server-renderer': [ '3.5.32' ],
+34 silly audit   '@vue/shared': [ '3.5.32' ],
+34 silly audit   csstype: [ '3.2.3' ],
+34 silly audit   entities: [ '7.0.1' ],
+34 silly audit   esbuild: [ '0.21.5' ],
+34 silly audit   'estree-walker': [ '2.0.2' ],
+34 silly audit   fsevents: [ '2.3.3' ],
+34 silly audit   'magic-string': [ '0.30.21' ],
+34 silly audit   nanoid: [ '3.3.11' ],
+34 silly audit   picocolors: [ '1.1.1' ],
+34 silly audit   postcss: [ '8.5.10' ],
+34 silly audit   rollup: [ '4.60.2' ],
+34 silly audit   'source-map-js': [ '1.2.1' ],
+34 silly audit   vite: [ '5.4.21' ],
+34 silly audit   vue: [ '3.5.32' ],
+34 silly audit   'vue-router': [ '4.6.4' ],
+34 silly audit   '@vue/devtools-api': [ '6.6.4' ]
+34 silly audit }
+35 http cache @vue/devtools-api@https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-6.6.4.tgz 0ms (cache hit)
+36 http cache vue-router@https://registry.npmjs.org/vue-router/-/vue-router-4.6.4.tgz 0ms (cache hit)
+37 silly tarball no local data for @vue/devtools-api@https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-6.6.4.tgz. Extracting by manifest.
+38 silly tarball no local data for vue-router@https://registry.npmjs.org/vue-router/-/vue-router-4.6.4.tgz. Extracting by manifest.
+39 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 285ms
+40 silly audit report {
+40 silly audit report   esbuild: [
+40 silly audit report     {
+40 silly audit report       id: 1102341,
+40 silly audit report       url: 'https://github.com/advisories/GHSA-67mh-4wv8-2f99',
+40 silly audit report       title: 'esbuild enables any website to send any requests to the development server and read the response',
+40 silly audit report       severity: 'moderate',
+40 silly audit report       vulnerable_versions: '<=0.24.2',
+40 silly audit report       cwe: [Array],
+40 silly audit report       cvss: [Object]
+40 silly audit report     }
+40 silly audit report   ],
+40 silly audit report   vite: [
+40 silly audit report     {
+40 silly audit report       id: 1116229,
+40 silly audit report       url: 'https://github.com/advisories/GHSA-4w7w-66w2-5vf9',
+40 silly audit report       title: 'Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling',
+40 silly audit report       severity: 'moderate',
+40 silly audit report       vulnerable_versions: '<=6.4.1',
+40 silly audit report       cwe: [Array],
+40 silly audit report       cvss: [Object]
+40 silly audit report     }
+40 silly audit report   ]
+40 silly audit report }
+41 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+42 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+43 http fetch GET 200 https://registry.npmjs.org/esbuild 274ms (cache revalidated)
+44 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:885757 disposed:false
+45 http fetch GET 200 https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-6.6.4.tgz 1156ms (cache miss)
+46 http fetch GET 200 https://registry.npmjs.org/vite 948ms (cache revalidated)
+47 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2231982 disposed:false
+48 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue cache-miss
+49 http fetch GET 200 https://registry.npmjs.org/vue-router/-/vue-router-4.6.4.tgz 1347ms (cache miss)
+50 http fetch GET 200 https://registry.npmjs.org/@vitejs%2fplugin-vue 308ms (cache revalidated)
+51 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue set size:172728 disposed:false
+52 silly ADD node_modules/@vue/devtools-api
+53 silly ADD node_modules/vue-router
+54 verbose cwd D:\AAA-workPlace\p1\frontend
+55 verbose os Windows_NT 10.0.26200
+56 verbose node v24.14.0
+57 verbose npm  v11.9.0
+58 verbose exit 0
+59 info ok
