@@ -1,74 +1,88 @@
+<template>
+  <div id="app">
+    <header class="app-header">
+      <router-link to="/" class="logo">
+        <span class="logo-icon">🌙</span>
+        <span class="logo-text">童趣星球</span>
+      </router-link>
+      <nav class="nav-bar">
+        <router-link to="/" class="nav-link" active-class="active">首页</router-link>
+        <router-link to="/songs" class="nav-link" active-class="active">🎵 儿歌</router-link>
+        <router-link to="/stories" class="nav-link" active-class="active">📖 故事</router-link>
+        <router-link to="/classics" class="nav-link" active-class="active">📜 国学</router-link>
+        <router-link to="/animation" class="nav-link" active-class="active">🎬 动画</router-link>
+      </nav>
+    </header>
+    <main class="main-content">
+      <router-view />
+    </main>
+  </div>
+</template>
+
 <script setup>
-import { onMounted, ref } from "vue";
-
-const activities = ref([]);
-const announcements = ref([]);
-const loading = ref(false);
-const message = ref("");
-
-const apiBase = "http://localhost:8080/api";
-
-async function loadData() {
-  loading.value = true;
-  message.value = "";
-  try {
-    const [actRes, annRes] = await Promise.all([
-      fetch(`${apiBase}/activities`),
-      fetch(`${apiBase}/announcements`)
-    ]);
-    activities.value = await actRes.json();
-    announcements.value = await annRes.json();
-  } catch (error) {
-    message.value = "加载失败，请先启动后端服务。";
-  } finally {
-    loading.value = false;
-  }
-}
-
-async function book(id) {
-  message.value = "";
-  const res = await fetch(`${apiBase}/activities/${id}/book`, { method: "POST" });
-  if (!res.ok) {
-    const err = await res.json();
-    message.value = err.message || "预约失败";
-    return;
-  }
-  message.value = "预约成功，快来参加活动吧。";
-  await loadData();
-}
-
-onMounted(loadData);
 </script>
 
-<template>
-  <main class="container">
-    <h1>童趣星球儿童乐园</h1>
+<style>
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-    <section class="card">
-      <h2>园区公告</h2>
-      <ul>
-        <li v-for="item in announcements" :key="item.id">
-          <strong>{{ item.title }}：</strong>{{ item.content }}
-        </li>
-      </ul>
-    </section>
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0 24px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+}
 
-    <section class="card">
-      <h2>今日活动</h2>
-      <p v-if="loading">正在加载活动...</p>
-      <div v-else class="activity-list">
-        <article v-for="item in activities" :key="item.id" class="activity-item">
-          <h3>{{ item.name }}</h3>
-          <p>适龄：{{ item.ageRange }}</p>
-          <p>时段：{{ item.timeSlot }}</p>
-          <p>名额：{{ item.booked }}/{{ item.capacity }}</p>
-          <button :disabled="item.booked >= item.capacity" @click="book(item.id)">
-            {{ item.booked >= item.capacity ? "已满" : "立即预约" }}
-          </button>
-        </article>
-      </div>
-    </section>
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 16px 0;
+}
 
-    <p v-if="message" class="message">{{ message }}</p>
-  </main>
-</template>
+.logo-icon {
+  font-size: 32px;
+  margin-right: 10px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.nav-bar {
+  display: flex;
+  gap: 8px;
+  padding: 8px 0 16px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.nav-link.active {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-content {
+  flex: 1;
+  background: #f5f7fa;
+}
+</style>

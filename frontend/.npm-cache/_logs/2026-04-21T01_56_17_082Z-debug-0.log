@@ -1,0 +1,136 @@
+0 verbose cli D:\node.exe D:\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.9.0
+2 info using node@v24.14.0
+3 silly config load:file:D:\node_modules\npm\npmrc
+4 silly config load:file:D:\AAA-workPlace\p1\frontend\.npmrc
+5 silly config load:file:C:\Users\20122\.npmrc
+6 silly config load:file:C:\Users\%USERNAME%\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install"
+9 verbose logfile logs-max:10 dir:D:\AAA-workPlace\p1\frontend\.npm-cache\_logs\2026-04-21T01_56_17_082Z-
+10 verbose logfile D:\AAA-workPlace\p1\frontend\.npm-cache\_logs\2026-04-21T01_56_17_082Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly reify moves {}
+15 silly audit bulk request {
+15 silly audit   '@babel/helper-string-parser': [ '7.27.1' ],
+15 silly audit   '@babel/helper-validator-identifier': [ '7.28.5' ],
+15 silly audit   '@babel/parser': [ '7.29.2' ],
+15 silly audit   '@babel/types': [ '7.29.0' ],
+15 silly audit   '@esbuild/aix-ppc64': [ '0.21.5' ],
+15 silly audit   '@esbuild/android-arm': [ '0.21.5' ],
+15 silly audit   '@esbuild/android-arm64': [ '0.21.5' ],
+15 silly audit   '@esbuild/android-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/darwin-arm64': [ '0.21.5' ],
+15 silly audit   '@esbuild/darwin-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/freebsd-arm64': [ '0.21.5' ],
+15 silly audit   '@esbuild/freebsd-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-arm': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-arm64': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-ia32': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-loong64': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-mips64el': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-ppc64': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-riscv64': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-s390x': [ '0.21.5' ],
+15 silly audit   '@esbuild/linux-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/netbsd-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/openbsd-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/sunos-x64': [ '0.21.5' ],
+15 silly audit   '@esbuild/win32-arm64': [ '0.21.5' ],
+15 silly audit   '@esbuild/win32-ia32': [ '0.21.5' ],
+15 silly audit   '@esbuild/win32-x64': [ '0.21.5' ],
+15 silly audit   '@jridgewell/sourcemap-codec': [ '1.5.5' ],
+15 silly audit   '@rollup/rollup-android-arm-eabi': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-android-arm64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-darwin-arm64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-darwin-x64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-freebsd-arm64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-freebsd-x64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-arm-gnueabihf': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-arm-musleabihf': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-arm64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-arm64-musl': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-loong64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-loong64-musl': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-ppc64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-ppc64-musl': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-riscv64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-riscv64-musl': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-s390x-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-x64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-linux-x64-musl': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-openbsd-x64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-openharmony-arm64': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-win32-arm64-msvc': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-win32-ia32-msvc': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-win32-x64-gnu': [ '4.60.2' ],
+15 silly audit   '@rollup/rollup-win32-x64-msvc': [ '4.60.2' ],
+15 silly audit   '@types/estree': [ '1.0.8' ],
+15 silly audit   '@vitejs/plugin-vue': [ '5.2.4' ],
+15 silly audit   '@vue/compiler-core': [ '3.5.32' ],
+15 silly audit   '@vue/compiler-dom': [ '3.5.32' ],
+15 silly audit   '@vue/compiler-sfc': [ '3.5.32' ],
+15 silly audit   '@vue/compiler-ssr': [ '3.5.32' ],
+15 silly audit   '@vue/devtools-api': [ '6.6.4' ],
+15 silly audit   '@vue/reactivity': [ '3.5.32' ],
+15 silly audit   '@vue/runtime-core': [ '3.5.32' ],
+15 silly audit   '@vue/runtime-dom': [ '3.5.32' ],
+15 silly audit   '@vue/server-renderer': [ '3.5.32' ],
+15 silly audit   '@vue/shared': [ '3.5.32' ],
+15 silly audit   csstype: [ '3.2.3' ],
+15 silly audit   entities: [ '7.0.1' ],
+15 silly audit   esbuild: [ '0.21.5' ],
+15 silly audit   'estree-walker': [ '2.0.2' ],
+15 silly audit   fsevents: [ '2.3.3' ],
+15 silly audit   'magic-string': [ '0.30.21' ],
+15 silly audit   nanoid: [ '3.3.11' ],
+15 silly audit   picocolors: [ '1.1.1' ],
+15 silly audit   postcss: [ '8.5.10' ],
+15 silly audit   rollup: [ '4.60.2' ],
+15 silly audit   'source-map-js': [ '1.2.1' ],
+15 silly audit   vite: [ '5.4.21' ],
+15 silly audit   vue: [ '3.5.32' ],
+15 silly audit   'vue-router': [ '4.6.4' ]
+15 silly audit }
+16 http fetch POST 200 https://registry.npmjs.org/-/npm/v1/security/advisories/bulk 925ms
+17 silly audit report {
+17 silly audit report   esbuild: [
+17 silly audit report     {
+17 silly audit report       id: 1102341,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-67mh-4wv8-2f99',
+17 silly audit report       title: 'esbuild enables any website to send any requests to the development server and read the response',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '<=0.24.2',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ],
+17 silly audit report   vite: [
+17 silly audit report     {
+17 silly audit report       id: 1116229,
+17 silly audit report       url: 'https://github.com/advisories/GHSA-4w7w-66w2-5vf9',
+17 silly audit report       title: 'Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling',
+17 silly audit report       severity: 'moderate',
+17 silly audit report       vulnerable_versions: '<=6.4.1',
+17 silly audit report       cwe: [Array],
+17 silly audit report       cvss: [Object]
+17 silly audit report     }
+17 silly audit report   ]
+17 silly audit report }
+18 silly packumentCache corgi:https://registry.npmjs.org/esbuild cache-miss
+19 silly packumentCache corgi:https://registry.npmjs.org/vite cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/esbuild 268ms (cache revalidated)
+21 silly packumentCache corgi:https://registry.npmjs.org/esbuild set size:885757 disposed:false
+22 http fetch GET 200 https://registry.npmjs.org/vite 873ms (cache revalidated)
+23 silly packumentCache corgi:https://registry.npmjs.org/vite set size:2231982 disposed:false
+24 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue cache-miss
+25 http fetch GET 200 https://registry.npmjs.org/@vitejs%2fplugin-vue 268ms (cache revalidated)
+26 silly packumentCache corgi:https://registry.npmjs.org/@vitejs%2fplugin-vue set size:172728 disposed:false
+27 verbose cwd D:\AAA-workPlace\p1\frontend
+28 verbose os Windows_NT 10.0.26200
+29 verbose node v24.14.0
+30 verbose npm  v11.9.0
+31 verbose exit 0
+32 info ok
