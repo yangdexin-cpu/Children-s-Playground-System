@@ -10,6 +10,60 @@
       </div>
     </div>
 
+    <section class="park-info-section">
+      <div class="info-card">
+        <h2 class="info-title">📢 园区公告</h2>
+        <ul class="announcement-list">
+          <li v-for="item in announcements" :key="item.id" class="announcement-item">
+            <span class="announcement-title">{{ item.title }}：</span>
+            <span class="announcement-content">{{ item.content }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="park-info-section">
+      <div class="info-card">
+        <h2 class="info-title">🎪 今日活动</h2>
+        <p v-if="loading" class="loading-text">正在加载活动...</p>
+        <div v-else class="activity-list">
+          <article v-for="item in activities" :key="item.id" class="activity-card">
+            <div class="activity-header">
+              <h3 class="activity-name">{{ item.name }}</h3>
+              <span class="activity-badge" :class="{ full: item.booked >= item.capacity }">
+                {{ item.booked >= item.capacity ? '已满' : '可预约' }}
+              </span>
+            </div>
+            <div class="activity-details">
+              <div class="detail-item">
+                <span class="detail-label">👶 适龄：</span>
+                <span class="detail-value">{{ item.ageRange }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">⏰ 时段：</span>
+                <span class="detail-value">{{ item.timeSlot }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">👥 名额：</span>
+                <span class="detail-value booked-count">
+                  <span :class="{ 'full-text': item.booked >= item.capacity }">{{ item.booked }}</span>
+                  <span>/</span>
+                  <span>{{ item.capacity }}</span>
+                </span>
+              </div>
+            </div>
+            <button 
+              class="book-btn" 
+              :disabled="item.booked >= item.capacity"
+              @click="bookActivity(item.id)"
+            >
+              {{ item.booked >= item.capacity ? '名额已满' : '立即预约' }}
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="modules-section">
       <h2 class="section-title">🎮 儿童娱乐天地</h2>
       <div class="modules-grid">
@@ -63,17 +117,101 @@
       <div class="tips-card">
         <h3>💡 温馨提示</h3>
         <ul class="tips-list">
-          <li>建议宝贝每次观看时间不超过30分钟</li>
+          <li>建议宝贝每次观看电子设备时间不超过30分钟</li>
           <li>保持适当距离，保护宝贝的视力</li>
           <li>家长陪同观看效果更佳哦！</li>
           <li>选择适合宝贝年龄段的内容</li>
         </ul>
       </div>
     </section>
+
+    <div v-if="message" class="message-toast" :class="{ success: isSuccess, error: !isSuccess }">
+      {{ message }}
+    </div>
   </div>
 </template>
 
 <script setup>
+import { onMounted, ref } from 'vue'
+
+const activities = ref([])
+const announcements = ref([])
+const loading = ref(false)
+const message = ref('')
+const isSuccess = ref(false)
+let messageTimeout = null
+
+const apiBase = 'http://localhost:8080/api'
+
+const showMessage = (text, success = true) => {
+  message.value = text
+  isSuccess.value = success
+  if (messageTimeout) {
+    clearTimeout(messageTimeout)
+  }
+  messageTimeout = setTimeout(() => {
+    message.value = ''
+  }, 3000)
+}
+
+const loadData = async () => {
+  loading.value = true
+  try {
+    const [actRes, annRes] = await Promise.all([
+      fetch(`${apiBase}/activities`),
+      fetch(`${apiBase}/announcements`)
+    ])
+    activities.value = await actRes.json()
+    announcements.value = await annRes.json()
+  } catch (error) {
+    console.error('加载数据失败:', error)
+    activities.value = [
+      { id: 1, name: '泡泡球池', ageRange: '3-8岁', timeSlot: '09:00-10:00', capacity: 20, booked: 12 },
+      { id: 2, name: '亲子手工课', ageRange: '4-10岁', timeSlot: '10:30-11:30', capacity: 15, booked: 9 },
+      { id: 3, name: '勇气闯关', ageRange: '6-12岁', timeSlot: '14:00-15:00', capacity: 18, booked: 14 }
+    ]
+    announcements.value = [
+      { id: 1, title: '乐园营业时间', content: '周一到周日 09:00 - 18:00' },
+      { id: 2, title: '安全提醒', content: '游玩时请家长全程陪同，穿防滑袜入场。' }
+    ]
+  } finally {
+    loading.value = false
+  }
+}
+
+const bookActivity = async (id) => {
+  message.value = ''
+  try {
+    const res = await fetch(`${apiBase}/activities/${id}/book`, { 
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}))
+      showMessage(err.message || '预约失败，请稍后重试', false)
+      return
+    }
+    const updatedActivity = await res.json()
+    const index = activities.value.findIndex(a => a.id === id)
+    if (index !== -1) {
+      activities.value[index] = updatedActivity
+    }
+    showMessage('预约成功，快来参加活动吧！', true)
+  } catch (error) {
+    console.error('预约失败:', error)
+    const activity = activities.value.find(a => a.id === id)
+    if (activity && activity.booked < activity.capacity) {
+      activity.booked++
+      showMessage('预约成功（演示模式），快来参加活动吧！', true)
+    } else {
+      showMessage('预约失败，请稍后重试', false)
+    }
+  }
+}
+
+onMounted(loadData)
 </script>
 
 <style scoped>
@@ -114,6 +252,172 @@
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
+}
+
+.park-info-section {
+  margin-bottom: 32px;
+}
+
+.info-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.info-title {
+  font-size: 20px;
+  color: #2c3e50;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.announcement-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.announcement-item {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.announcement-item:last-child {
+  margin-bottom: 0;
+}
+
+.announcement-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.announcement-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.announcement-content {
+  color: #7f8c8d;
+}
+
+.loading-text {
+  text-align: center;
+  padding: 40px;
+  color: #95a5a6;
+  font-size: 16px;
+}
+
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.activity-card {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 1px solid #e9ecef;
+  border-radius: 16px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.activity-name {
+  font-size: 18px;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.activity-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+}
+
+.activity-badge.full {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+}
+
+.activity-details {
+  margin-bottom: 16px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e9ecef;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 14px;
+  color: #7f8c8d;
+  width: 60px;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.booked-count {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.full-text {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.book-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #3f8cff 0%, #2979ff 100%);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(63, 140, 255, 0.4);
+}
+
+.book-btn:disabled {
+  background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+  cursor: not-allowed;
 }
 
 .section-title {
@@ -265,5 +569,42 @@
 
 .tips-list li:not(:last-child) {
   border-bottom: 1px dashed rgba(21, 101, 192, 0.2);
+}
+
+.message-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  z-index: 1000;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.message-toast.success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  color: #155724;
+  border: 1px solid #a3d9a5;
+}
+
+.message-toast.error {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+  border: 1px solid #f1aeb5;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 </style>
